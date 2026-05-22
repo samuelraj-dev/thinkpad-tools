@@ -1,0 +1,60 @@
+#!/bin/bash
+
+MODE="$1"
+
+case "$MODE" in
+
+    coding)
+        echo
+        echo "==> Coding mode"
+
+        echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost
+        echo level 6 | sudo tee /proc/acpi/ibm/fan
+
+        ;;
+
+    balanced)
+        echo
+        echo "==> Balanced mode"
+
+        echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost
+        echo level auto | sudo tee /proc/acpi/ibm/fan
+
+        ;;
+
+    performance)
+        echo
+        echo "==> Performance mode"
+
+        echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost
+        echo level 7 | sudo tee /proc/acpi/ibm/fan
+
+        ;;
+
+    silent)
+        echo
+        echo "==> Silent mode"
+
+        echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost
+        echo level 2 | sudo tee /proc/acpi/ibm/fan
+
+        ;;
+
+    *)
+        echo
+        echo "Usage:"
+        echo "./mode coding"
+        echo "./mode balanced"
+        echo "./mode performance"
+        echo "./mode silent"
+        exit 1
+        ;;
+esac
+
+echo
+echo "Current fan status:"
+cat /proc/acpi/ibm/fan
+
+echo
+echo "Current boost:"
+cat /sys/devices/system/cpu/cpufreq/boost
